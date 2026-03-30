@@ -1,8 +1,9 @@
 'use client'
 
 import { useRef } from 'react'
+import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
-import { projects, ProjectItem } from '@/data/portfolio'
+import { projects, ProjectItem, socials } from '@/data/portfolio'
 import { useTiltCard } from '@/hooks/useTiltCard'
 import { slideUp, staggerWrap, staggerChild } from '@/lib/animations'
 import { Github, ExternalLink, ArrowUpRight } from 'lucide-react'
@@ -94,31 +95,23 @@ function ProjectCard({ project, i }: { project: ProjectItem; i: number }) {
 
       {/* Visual panel */}
       <motion.div
-        className={`lg:col-span-4 relative overflow-hidden border-l-2 border-ink bg-ink min-h-[200px] lg:min-h-0 flex items-center justify-center ${
+        className={`group lg:col-span-4 relative overflow-hidden border-l-2 border-ink bg-ink min-h-[200px] lg:min-h-0 flex items-center justify-center ${
           isEven ? '' : 'lg:order-2 lg:border-l-0 lg:border-r-2'
         }`}
         whileHover={{ backgroundColor: '#C4522A' }}
         transition={{ duration: 0.4 }}
       >
-        {/* Abstract art from project title initials */}
+        {/* Project image */}
         <div className="relative w-full h-full flex items-center justify-center p-8 min-h-[180px]">
-          {/* Background pattern */}
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage: 'radial-gradient(circle, #F5F0E8 1px, transparent 1px)',
-              backgroundSize: '20px 20px',
-            }}
-            aria-hidden="true"
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            unoptimized
+            className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
           />
-
-          {/* Big letter */}
-          <motion.span
-            className="font-serif font-black text-[8rem] leading-none text-cream/10 select-none absolute"
-            whileHover={{ scale: 1.05 }}
-          >
-            {project.title[0]}
-          </motion.span>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" aria-hidden="true" />
 
           {/* Link CTA */}
           <motion.a
@@ -132,6 +125,13 @@ function ProjectCard({ project, i }: { project: ProjectItem; i: number }) {
           >
             <ArrowUpRight size={22} />
           </motion.a>
+
+          <div className="absolute left-4 right-4 bottom-4 z-10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/60 mb-2">
+              Web reference
+            </p>
+            <p className="font-serif text-lg text-cream leading-tight">{project.title}</p>
+          </div>
         </div>
 
         {/* Project featured tag */}
@@ -174,7 +174,7 @@ export default function Projects() {
             variants={slideUp}
             initial="hidden"
             animate={inView ? 'visible' : 'hidden'}
-            href="https://github.com"
+            href={socials.find((item) => item.platform === 'GitHub')?.url ?? 'https://github.com/Rakshitkumar26'}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ x: 4 }}

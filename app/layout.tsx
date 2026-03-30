@@ -25,16 +25,28 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Jordan Vale — Design Engineer',
+  metadataBase: new URL('https://rakshit.works'),
+  title: 'Rakshit Kumar - Software Engineer',
   description:
-    'Design engineer crafting deliberate digital experiences. Specialising in motion, systems thinking, and the space between design and engineering.',
-  keywords: ['design engineer', 'frontend', 'motion design', 'React', 'TypeScript'],
-  authors: [{ name: 'Jordan Vale' }],
+    'Portfolio of Rakshit Kumar, a software engineer building enterprise dashboards, healthcare platforms, provider portals, and product-focused web experiences.',
+  keywords: ['Rakshit Kumar', 'software engineer', 'frontend', 'React', 'Next.js', 'enterprise web apps'],
+  authors: [{ name: 'Rakshit Kumar' }],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Jordan Vale — Design Engineer',
-    description: 'I craft digital things that feel inevitable.',
+    title: 'Rakshit Kumar - Software Engineer',
+    description: 'Enterprise product work across healthcare, admin systems, fintech, and modern web experiences.',
+    url: 'https://rakshit.works',
+    siteName: 'Rakshit Kumar Portfolio',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rakshit Kumar - Software Engineer',
+    description: 'Enterprise product work across healthcare, admin systems, fintech, and modern web experiences.',
+  },
+  category: 'technology',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

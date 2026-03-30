@@ -6,7 +6,7 @@ import { useTypewriter } from '@/hooks/useTypewriter'
 import { personal } from '@/data/portfolio'
 import { ArrowDownRight } from 'lucide-react'
 
-const roles = ['Design Engineer', 'Creative Technologist', 'Frontend Architect', 'Motion Crafter']
+const roles = ['Software Engineer', 'Full Stack Developer', 'Frontend Engineer', 'Product Builder']
 
 // SVG doodle decorations
 function DoodleCircle({ className }: { className?: string }) {
@@ -135,7 +135,7 @@ export default function Hero() {
               className="inline-flex items-center gap-3 mb-8"
             >
               <span className="font-mono text-xs text-rust tracking-widest uppercase border border-rust/40 px-3 py-1">
-                Portfolio 2025
+                Portfolio 2026
               </span>
               <span className="w-8 h-px bg-ink/30" />
               <span className="font-mono text-xs text-ink/40 tracking-widest">{personal.location}</span>
@@ -207,7 +207,7 @@ export default function Hero() {
                 whileHover={{ x: 4 }}
                 className="inline-flex items-center gap-2 border-2 border-ink text-ink font-mono text-sm tracking-widest uppercase px-7 py-4 hover:bg-ink hover:text-cream transition-all duration-300"
               >
-                Let's talk
+                Let&apos;s talk
               </motion.a>
             </motion.div>
           </motion.div>
@@ -237,7 +237,7 @@ export default function Hero() {
                 <div>
                   <div className="flex items-start justify-between mb-6">
                     <div className="font-mono text-xs text-ink/40 tracking-widest uppercase">
-                      Design × Engineering
+                      Product x Engineering
                     </div>
                     <DoodleStar className="w-8 h-8 text-rust" />
                   </div>
@@ -250,7 +250,7 @@ export default function Hero() {
                     className="inline-block border-2 border-sage text-sage font-mono text-xs px-3 py-1 tracking-widest uppercase"
                     style={{ transform: 'rotate(-3deg)' }}
                   >
-                    ● {personal.availability}
+                    Available - {personal.availability}
                   </motion.div>
                 </div>
 

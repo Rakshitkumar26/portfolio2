@@ -159,7 +159,7 @@ export default function Experience() {
             animate={inView ? 'visible' : 'hidden'}
             className="font-serif font-black text-5xl sm:text-6xl text-ink"
           >
-            Where I've<br />
+            Where I&apos;ve<br />
             <em className="italic text-rust">been.</em>
           </motion.h2>
           <motion.p
@@ -168,7 +168,7 @@ export default function Experience() {
             animate={inView ? 'visible' : 'hidden'}
             className="font-sans text-sm text-ink/50 max-w-xs leading-relaxed"
           >
-            Click each role to expand. Each one shaped how I think about craft and collaboration.
+            A quick view of the path from trainee developer to owning full-stack features, APIs, debugging, and production delivery.
           </motion.p>
         </div>
 
