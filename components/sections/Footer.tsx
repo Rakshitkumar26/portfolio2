@@ -26,7 +26,7 @@ export default function Footer() {
           transition={{ duration: 4, repeat: Infinity }}
           className="font-serif italic text-sm text-cream/50 text-center max-w-xs hidden md:block"
         >
-          "Craft over clutter."
+          &ldquo;Craft over clutter.&rdquo;
         </motion.p>
 
         {/* Copyright */}

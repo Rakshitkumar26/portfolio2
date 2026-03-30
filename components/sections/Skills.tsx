@@ -45,7 +45,6 @@ function SkillRow({ skill, index }: { skill: SkillItem; index: number }) {
         <div className="flex-1 h-2 bg-bone overflow-hidden">
           <motion.div
             className="h-full"
-            style={{ backgroundColor: categoryColors[skill.category] }}
             initial={{ scaleX: 0 }}
             animate={inView ? { scaleX: skill.level / 100 } : { scaleX: 0 }}
             transition={{ duration: 0.9, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}

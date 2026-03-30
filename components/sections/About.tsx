@@ -69,9 +69,9 @@ export default function About() {
             className="lg:col-span-5"
           >
             <h2 className="font-serif font-black text-5xl sm:text-6xl lg:text-7xl text-ink leading-tight mb-8">
-              Craft<br />
-              over<br />
-              <em className="text-rust not-italic italic">clutter.</em>
+              Systems<br />
+              with<br />
+              <em className="text-rust not-italic italic">clarity.</em>
             </h2>
 
             {/* Meta strip */}
@@ -88,15 +88,17 @@ export default function About() {
               </div>
             </div>
 
-            {/* Download CV button */}
+            {/* Resume button */}
             <motion.a
-              href="#"
+              href={personal.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ x: 4, boxShadow: '4px 4px 0 #1A1208' }}
               whileTap={{ scale: 0.96 }}
               className="inline-flex items-center gap-3 mt-8 font-mono text-xs tracking-widest uppercase border-2 border-ink text-ink px-5 py-3 hover:bg-ink hover:text-cream transition-all duration-300"
             >
               <Download size={13} />
-              Download CV
+              View Resume
             </motion.a>
           </motion.div>
 
@@ -159,10 +161,10 @@ export default function About() {
           className="mt-24 border-l-4 border-rust pl-8 max-w-3xl"
         >
           <p className="font-serif font-bold italic text-2xl sm:text-3xl text-ink/80 leading-snug">
-            "Good software should feel as considered as a well-bound book."
+            &ldquo;Useful product work starts when complex systems feel simple for the people relying on them.&rdquo;
           </p>
           <footer className="mt-4 font-mono text-xs text-ink/40 tracking-widest uppercase">
-            — Personal manifesto
+            - Product engineering principle
           </footer>
         </motion.blockquote>
       </div>
