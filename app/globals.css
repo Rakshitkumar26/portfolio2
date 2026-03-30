@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background-color: #F5F0E8;
+  color: #1A1208;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #EDE5D4; }
+::-webkit-scrollbar-thumb { background: #C4522A; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #1A1208; }
+
+/* ── Selection ────────────────────────────── */
+::selection {
+  background: #C4522A;
+  color: #F5F0E8;
+}
+
+/* ── Focus ────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid #C4522A;
+  outline-offset: 3px;
+}
+
+/* ── Paper grain texture ──────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 1;
+}
+
+/* ── Paper fold shadow lines ──────────────── */
+.paper-shadow {
+  box-shadow: 
+    2px 2px 0 #1A1208,
+    4px 4px 0 rgba(26,18,8,0.15),
+    6px 6px 0 rgba(26,18,8,0.07);
+}
+
+/* ── Rough border (ink style) ─────────────── */
+.ink-border {
+  border: 2px solid #1A1208;
+  position: relative;
+}
+
+.ink-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1px solid rgba(26,18,8,0.15);
+  pointer-events: none;
+}
+
+/* ── Hand-drawn underline ─────────────────── */
+.hand-underline {
+  position: relative;
+  display: inline-block;
+}
+.hand-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -2px;
+  right: -2px;
+  height: 3px;
+  background: #C4522A;
+  transform: skewX(-2deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hand-underline:hover::after,
+.hand-underline.active::after {
+  transform: skewX(-2deg) scaleX(1);
+}
+
+/* ── Stamp diagonal text ──────────────────── */
+.stamp-text {
+  display: inline-block;
+  border: 3px solid currentColor;
+  padding: 4px 10px;
+  letter-spacing: 0.15em;
+  transform: rotate(-2deg);
+  font-weight: 700;
+}
+
+/* ── Ink blob shapes ──────────────────────── */
+.blob-1 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+.blob-2 {
+  border-radius: 40% 60% 70% 30% / 30% 60% 40% 70%;
+}
+
+/* ── Marquee ─────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+/* ── Magnetic button ─────────────────────── */
+.magnetic {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Typewriter cursor ───────────────────── */
+.type-cursor::after {
+  content: '|';
+  animation: blink 0.9s step-end infinite;
+  color: #C4522A;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Card tilt glow ──────────────────────── */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+/* ── Section dividers ────────────────────── */
+.divider-zigzag {
+  height: 30px;
+  background: 
+    linear-gradient(135deg, #EDE5D4 25%, transparent 25%) -20px 0,
+    linear-gradient(225deg, #EDE5D4 25%, transparent 25%) -20px 0,
+    linear-gradient(315deg, #EDE5D4 25%, transparent 25%),
+    linear-gradient(45deg, #EDE5D4 25%, transparent 25%);
+  background-size: 40px 40px;
+  background-color: #F5F0E8;
+}
+
+/* ── Custom cursor ───────────────────────── */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+}
